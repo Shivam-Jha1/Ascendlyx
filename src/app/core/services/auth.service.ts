@@ -31,8 +31,8 @@ export class AuthService {
     this.currentUserIdSignal.set(this.getCurrentUserId());
   }
 
-  /** Step 1 of signup — request OTP */
-  signupRequestOtp(data: {
+  /** Request a signup verification email. */
+  signup(data: {
     email: string;
     password: string;
     first_name: string;
@@ -41,10 +41,14 @@ export class AuthService {
     return this.http.post<{ message: string }>(`${this.apiUrl}/signup`, data);
   }
 
-  /** Step 2 of signup — verify OTP and complete registration */
-  signupVerifyOtp(data: { email: string; otp: string }): Observable<AuthTokens> {
+  resendSignupVerification(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.apiUrl}/signup/resend`, { email });
+  }
+
+  /** Exchange a Supabase email-link token hash for application tokens. */
+  verifySignup(token_hash: string): Observable<AuthTokens> {
     return this.http
-      .post<AuthTokens>(`${this.apiUrl}/signup/verify`, data)
+      .post<AuthTokens>(`${this.apiUrl}/signup/verify`, { token_hash })
       .pipe(tap(tokens => this.storeTokens(tokens)));
   }
 
@@ -55,15 +59,14 @@ export class AuthService {
       .pipe(tap(tokens => this.storeTokens(tokens)));
   }
 
-  /** Step 1 of forgot-password — request OTP */
+  /** Request a password-recovery email. */
   forgotPassword(email: string): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(`${this.apiUrl}/forgot-password`, { email });
   }
 
-  /** Step 2 of forgot-password — verify OTP and set new password */
+  /** Set a new password using the recovery email-link token hash. */
   resetPassword(data: {
-    email: string;
-    otp: string;
+    token_hash: string;
     new_password: string;
   }): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(`${this.apiUrl}/reset-password`, data);
