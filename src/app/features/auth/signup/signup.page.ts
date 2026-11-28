@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth.service';
@@ -13,9 +13,7 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class SignupPage {
   private authService = inject(AuthService);
-  private router = inject(Router);
-
-  step: 'form' | 'otp' = 'form';
+  step: 'form' | 'email' = 'form';
 
   // Step 1 fields
   firstName = '';
@@ -23,9 +21,6 @@ export class SignupPage {
   email = '';
   password = '';
   confirmPassword = '';
-
-  // Step 2 fields
-  otp = '';
 
   errorMessage = '';
   successMessage = '';
@@ -51,7 +46,7 @@ export class SignupPage {
 
     this.isLoading = true;
 
-    this.authService.signupRequestOtp({
+    this.authService.signup({
       email: this.email,
       password: this.password,
       first_name: this.firstName,
@@ -59,8 +54,8 @@ export class SignupPage {
     }).subscribe({
       next: res => {
         this.isLoading = false;
-        this.successMessage = res.message || 'Verification code sent to your email.';
-        this.step = 'otp';
+        this.successMessage = res.message || 'We sent a verification link to your email.';
+        this.step = 'email';
       },
       error: (err: HttpErrorResponse) => {
         this.isLoading = false;
@@ -70,20 +65,13 @@ export class SignupPage {
     });
   }
 
-  onVerifyOtp(): void {
+  resendVerification(): void {
     this.errorMessage = '';
-
-    if (!this.otp || this.otp.length !== 6) {
-      this.errorMessage = 'Please enter the 6-digit verification code.';
-      return;
-    }
-
     this.isLoading = true;
-
-    this.authService.signupVerifyOtp({ email: this.email, otp: this.otp }).subscribe({
-      next: () => {
+    this.authService.resendSignupVerification(this.email).subscribe({
+      next: res => {
         this.isLoading = false;
-        this.router.navigate(['/dashboard']);
+        this.successMessage = res.message || 'A new verification link has been sent.';
       },
       error: (err: HttpErrorResponse) => {
         this.isLoading = false;
@@ -91,7 +79,7 @@ export class SignupPage {
           this.errorMessage = 'Too many attempts. Please wait before trying again.';
         } else {
           this.errorMessage =
-            err.error?.detail || err.error?.message || 'Invalid or expired verification code.';
+            err.error?.detail || err.error?.message || 'Could not resend the verification link. Please try again.';
         }
       }
     });
@@ -99,7 +87,6 @@ export class SignupPage {
 
   goBackToForm(): void {
     this.step = 'form';
-    this.otp = '';
     this.errorMessage = '';
     this.successMessage = '';
     this.isLoading = false;

@@ -19,6 +19,14 @@ export const routes: Routes = [
 		canActivate: [guestGuard],
 		loadComponent: () => import('./features/auth/forgot-password/forgot-password.page').then(m => m.ForgotPasswordPage)
 	},
+	{
+		path: 'auth/verify-email',
+		loadComponent: () => import('./features/auth/verify-email/verify-email.page').then(m => m.VerifyEmailPage)
+	},
+	{
+		path: 'auth/reset-password',
+		loadComponent: () => import('./features/auth/reset-password/reset-password.page').then(m => m.ResetPasswordPage)
+	},
 
 	// ── Authenticated app (sidebar + navbar layout) ──
 	{
