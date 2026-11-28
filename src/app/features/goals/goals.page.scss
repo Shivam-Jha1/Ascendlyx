@@ -1,3 +1,649 @@
-.goals-page {
-  padding: 2rem;
+﻿// ═══════════════════════════════════════
+//  GOALS PAGE
+// ═══════════════════════════════════════
+
+:host {
+  display: block;
+  padding: 0;
+  max-width: 1100px;
+
+  // Local design tokens (ascendlyx.html reference)
+  --bg: #0A0A0A;
+  --surface: #111111;
+  --surface2: #1A1A1A;
+  --surface3: #222222;
+  --border: #1E1E1E;
+  --border2: #2A2A2A;
+  --text: #F5F5F5;
+  --text2: #888888;
+  --text3: #444444;
+  --accent: #6C63FF;
+  --accent-dim: rgba(108, 99, 255, 0.07);
+  --accent-border: rgba(108, 99, 255, 0.2);
+  --green: #22C55E;
+  --green-dim: rgba(34, 197, 94, 0.08);
+  --blue: #00C2FF;
+  --amber: #F59E0B;
+  --red: #EF4444;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --r: 6px;
+
+  font-family: var(--font);
+  color: var(--text);
 }
+
+// ── Page Header ──
+.page-header {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.page-sub {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 3px;
+}
+
+// ── Toolbar ──
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  font-family: var(--font);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: var(--text3);
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--accent-dim);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+}
+
+.add-btn {
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--r);
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.15s;
+  font-family: var(--font);
+  white-space: nowrap;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+// ── Goals Grid ──
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Goal Card ──
+.goal-card {
+  background: var(--bg);
+  padding: 22px;
+  transition: background 0.15s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &:hover {
+    background: var(--surface);
+  }
+
+  &.completed {
+    opacity: 0.65;
+  }
+
+  // avoid a blank filler cell when the last card is alone in its row
+  &:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+// ── Card Top ──
+.goal-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.goal-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.goal-deadline {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+// ── Icon Buttons (edit / delete) ──
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+
+  &:hover {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  &.danger:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--red);
+  }
+}
+
+// ── Title & Description ──
+.goal-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.goal-card-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── Progress ──
+.goal-item {
+  width: 100%;
+}
+
+.goal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.goal-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text2);
+}
+
+.goal-pct {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+}
+
+.pbar {
+  height: 3px;
+  background: var(--border2);
+  border-radius: 2px;
+}
+
+.pbar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+
+  &.bar-green { background: var(--green); }
+  &.bar-blue { background: var(--blue); }
+  &.bar-amber { background: var(--amber); }
+}
+
+// ── Milestones List ──
+.goal-milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.milestone-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text3);
+  padding: 2px 0;
+
+  &.done {
+    color: var(--text2);
+
+    .milestone-label {
+      text-decoration: line-through;
+    }
+  }
+}
+
+.milestone-check {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  transition: all 0.15s;
+
+  .spin {
+    color: var(--text3);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--green);
+  }
+
+  &.checked {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+    cursor: default;
+  }
+
+  &:disabled:not(.checked) {
+    opacity: 0.5;
+  }
+}
+
+.milestone-label {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+// ── Log Progress Button ──
+.btn-log-progress {
+  align-self: flex-start;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font);
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+
+  &:hover {
+    background: rgba(108, 99, 255, 0.15);
+  }
+}
+
+// ── Completed Badge ──
+.completed-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--r);
+  background: var(--green-dim);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: var(--green);
+}
+
+// ── Spinner ──
+.spin {
+  animation: ax-spin 0.7s linear infinite;
+}
+
+@keyframes ax-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ═══════════════════════════════════════
+//  MODALS (Add Goal + Edit Goal + Progress)
+// ═══════════════════════════════════════
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 20px;
+}
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 28px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  font-family: var(--font);
+  color: var(--text);
+  animation: modalSlideIn 0.2s ease;
+
+  &.modal-compact {
+    max-width: 400px;
+  }
+}
+
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.modal-close {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: var(--text3);
+    color: var(--text);
+  }
+}
+
+.modal-goal-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.modal-goal-meta {
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 18px;
+  font-family: var(--mono);
+}
+
+.form-error {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--r);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+
+  label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.required {
+  color: var(--red);
+}
+
+.hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10px;
+  color: var(--text3);
+}
+
+input[type='text'],
+input[type='date'],
+input[type='number'],
+textarea,
+select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+  color-scheme: dark;
+
+  &:focus {
+    border-color: var(--accent);
+  }
+
+  &::placeholder {
+    color: var(--text3);
+  }
+}
+
+select option {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 56px;
+}
+
+// ── Milestone Input Row ──
+.milestone-input-row {
+  display: flex;
+  gap: 8px;
+
+  input { flex: 1; }
+}
+
+.btn-add-milestone {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+
+  &:hover {
+    background: rgba(108, 99, 255, 0.15);
+  }
+}
+
+.milestones-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.milestone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  font-size: 11px;
+  color: var(--text2);
+
+  .milestone-chip-remove {
+    background: none;
+    border: none;
+    color: var(--text3);
+    cursor: pointer;
+    padding: 0;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s;
+
+    &:hover { color: var(--red); }
+  }
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+
+  button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--r);
+  padding: 9px 18px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover { opacity: 0.85; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn-secondary {
+  background: none;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 9px 18px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover {
+    border-color: var(--text3);
+    color: var(--text);
+  }
+}
+
+

@@ -1,4 +1,36 @@
-<div class="signup-page">
-  <h2>Sign Up</h2>
-  <!-- Signup form placeholder -->
+<div class="signup-screen">
+  <div class="su-logo">Ascendlyx</div>
+  <div class="signup-box glass">
+    @if (step === 'form') {
+      <div class="su-header">
+        <div class="su-step">Create Account</div>
+        <h1 class="su-title">Create your account</h1>
+        <p class="su-sub">Start your journey to peak performance</p>
+      </div>
+      @if (errorMessage) { <div class="alert alert-danger py-2 px-3">{{ errorMessage }}</div> }
+      <form (ngSubmit)="onSubmitForm()">
+        <div class="row mb-3">
+          <div class="col"><label class="form-label">First Name</label><input type="text" class="form-control" placeholder="John" [(ngModel)]="firstName" name="firstName" autocomplete="given-name" /></div>
+          <div class="col"><label class="form-label">Last Name</label><input type="text" class="form-control" placeholder="Doe" [(ngModel)]="lastName" name="lastName" autocomplete="family-name" /></div>
+        </div>
+        <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" placeholder="john&#64;example.com" [(ngModel)]="email" name="email" autocomplete="email" /></div>
+        <div class="mb-3"><label class="form-label">Password</label><input type="password" class="form-control" placeholder="Create a strong password" [(ngModel)]="password" name="password" autocomplete="new-password" /></div>
+        <div class="mb-3"><label class="form-label">Confirm Password</label><input type="password" class="form-control" placeholder="Repeat password" [(ngModel)]="confirmPassword" name="confirmPassword" autocomplete="new-password" /></div>
+        <button type="submit" class="btn-grad mt-2" [disabled]="isLoading">@if (isLoading) { <span class="spinner-border spinner-border-sm me-2"></span> } Create Account &rarr;</button>
+      </form>
+      <div class="divider-or">or</div>
+      <button class="btn-ghost" (click)="signupWithGoogle()">Sign up with Google</button>
+      <p class="su-link">Already have an account? <a routerLink="/login">Sign In</a></p>
+    } @else {
+      <div class="su-header">
+        <h1 class="su-title">Check your email</h1>
+        <p class="su-sub">We sent a verification link to <strong>{{ email }}</strong>. Open it to finish creating your account.</p>
+      </div>
+      @if (successMessage) { <div class="alert alert-info py-2 px-3">{{ successMessage }}</div> }
+      @if (errorMessage) { <div class="alert alert-danger py-2 px-3">{{ errorMessage }}</div> }
+      <button class="btn-grad" type="button" (click)="resendVerification()" [disabled]="isLoading">@if (isLoading) { <span class="spinner-border spinner-border-sm me-2"></span> } Resend verification link</button>
+      <p class="su-link mt-3"><a (click)="goBackToForm()" style="cursor:pointer">Use a different email</a></p>
+      <p class="su-link">Already verified? <a routerLink="/login">Sign In</a></p>
+    }
+  </div>
 </div>

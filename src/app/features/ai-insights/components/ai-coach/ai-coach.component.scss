@@ -1,0 +1,82 @@
+:host {
+  display: block;
+
+  --accent: #6C63FF;
+  --accent-dim: rgba(108, 99, 255, 0.07);
+  --accent-border: rgba(108, 99, 255, 0.2);
+  --text: #F5F5F5;
+  --text2: #888888;
+  --text3: #444444;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --r: 6px;
+
+  font-family: var(--font);
+  color: var(--text);
+}
+
+.coach-card {
+  background: linear-gradient(135deg, var(--accent-dim), rgba(0, 194, 255, 0.04));
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r);
+  padding: 20px;
+}
+
+.coach-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.coach-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+.coach-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.coach-message {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text2);
+
+  &.muted { color: var(--text3); font-style: italic; }
+}
+
+.coach-shimmer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thinking-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+.sk-line {
+  height: 13px;
+  border-radius: 6px;
+  width: 100%;
+  &.short   { width: 80%; }
+  &.shorter { width: 60%; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
